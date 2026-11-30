@@ -2,6 +2,16 @@
 
 {
 
+  nixpkgs.overlays = [
+    (final: prev: {
+      brscan4 = prev.brscan4.overrideAttrs (old: {
+        passthru = (old.passthru or { }) // {
+          saneBackendNames = [ "brother4" ];
+        };
+      });
+    })
+  ];
+
   nixpkgs.config.allowUnfree = true;
 
   services = {
