@@ -92,7 +92,7 @@
     enableSSHSupport = true;
   };
   environment.etc."timezone".text = config.time.timeZone;
-  # programs.handy.enable = true;
+  programs.handy.enable = true;
 
   nix.settings.extra-substituters = [
     "http://100.90.221.118:5000"
