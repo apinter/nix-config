@@ -53,6 +53,12 @@
           nixos-hardware.nixosModules.common-pc-ssd
           nixos-hardware.nixosModules.common-cpu-amd
           handy.nixosModules.default
+            ({ pkgs, ... }: {
+              programs.handy.package =
+                handy.packages.${pkgs.stdenv.hostPlatform.system}.handy.overrideAttrs (old: {
+                  buildInputs = (old.buildInputs or []) ++ [ pkgs.sqlite ];
+                });
+            })
         ];
       };
 
