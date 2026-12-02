@@ -26,6 +26,7 @@
       ./autoupgrade.nix
       ./containers.nix
       ./systemd.nix
+      ./binary-cache.nix
     ];
 
   networking.hostName = "busybee";

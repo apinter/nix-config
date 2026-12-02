@@ -21,7 +21,7 @@
     };
     systems.url = "github:nix-systems/triplet";
     handy = {
-      url = "github:cjpais/Handy/v0.9.6";
+      url = "github:cjpais/Handy/v0.10.2";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.bun2nix.inputs.systems.follows = "systems";
     };
