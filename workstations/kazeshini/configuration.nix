@@ -35,6 +35,7 @@
       ../../modules/system/libvirt.nix
       ../../modules/system/cockpit.nix
       ../../modules/system/gdm.nix
+      ../../modules/system/binary_cache_client.nix
       ./hardware-configuration.nix
       # ../../modules/test/flatpak_lock.nix
       # ../../modules/system/steam.nix
@@ -62,6 +63,8 @@
       options = [ "x-systemd.automount" "noauto" ];
   };
 
+  programs.handy.enable = true;
+
   services = {
     udev.packages = [ 
       pkgs.yubikey-personalization
@@ -79,6 +82,7 @@
       xkb.options = "caps:swapescape";
     };
   };
+
   environment.systemPackages = with pkgs; [ 
     pkgs.via
     pkgs.fuse3
@@ -91,16 +95,9 @@
     enable = true;
     enableSSHSupport = true;
   };
-  environment.etc."timezone".text = config.time.timeZone;
-  programs.handy.enable = true;
 
-  nix.settings.extra-substituters = [
-    "http://100.90.221.118:5000"
-  ];
-  nix.settings.extra-trusted-public-keys = [
-    "busybee-cache-1:71UevA7IQi136p5Fvm6afv4VTUk5MmemIp3GdyIKWvc="
-  ];
-  
+  environment.etc."timezone".text = config.time.timeZone;
+
   services.borgbackup.jobs.main = {
     startAt = "*-*-* 11:00:00";
     paths = [

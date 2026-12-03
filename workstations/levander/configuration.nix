@@ -32,6 +32,7 @@
       ../../modules/system/flatpak_portals.nix
       ../../modules/system/plymouth.nix
       ../../modules/system/printer_user.nix
+      ../../modules/system/binary_cache_client.nix
       ./disk-config.nix
     ];
 

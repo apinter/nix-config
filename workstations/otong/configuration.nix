@@ -33,7 +33,7 @@
       ../../modules/system/printer_user.nix
       ../../modules/system/plymouth.nix
       ../../modules/system/avahi.nix
-      # ../../modules/system/steam.nix
+      ../../modules/system/binary_cache_client.nix
       ./hardware-configuration.nix
     ];
 

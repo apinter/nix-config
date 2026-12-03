@@ -36,9 +36,11 @@
       ../../modules/system/plymouth.nix
       ../../modules/system/printer_user.nix
       ../../modules/networking/tailscale.nix
+      ../../modules/system/binary_cache_client.nix
       ./hardware-configuration.nix
       # ./containers.nix
       ./secret.nix
+      
     ];
 
   networking.hostName = "bryxina";

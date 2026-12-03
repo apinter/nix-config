@@ -23,6 +23,7 @@
       ../../modules/system/rtkit.nix
       ../../modules/system/flatpak_portals.nix
       ../../modules/system/greetd.nix
+      ../../modules/system/binary_cache_client.nix
       ./hardware-configuration.nix
     ];
 

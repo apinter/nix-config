@@ -31,6 +31,7 @@
       ../../modules/system/flatpak_portals.nix
       ../../modules/networking/ssh.nix
       ../../modules/system/plymouth.nix
+      ../../modules/system/binary_cache_client.nix
       ./disk-config.nix
   ];
 

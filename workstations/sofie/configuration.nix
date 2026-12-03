@@ -34,6 +34,7 @@
       ../../modules/system/nix_cfg.nix
       ../../modules/system/flatpak_portals.nix
       ../../modules/system/plymouth.nix
+      ../../modules/system/binary_cache_client.nix
       ./containers.nix
       ./hardware-configuration.nix
     ];
