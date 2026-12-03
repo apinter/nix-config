@@ -3,8 +3,9 @@
 {
   services.nix-serve = {
     enable = true;
-    port = 5000;
+    package = pkgs.nix-serve-ng;
     bindAddress = "100.90.221.118";
+    port = 5000;
     secretKeyFile = "/var/lib/nix-serve/secret-key";
   };
 }
