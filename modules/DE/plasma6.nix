@@ -19,8 +19,13 @@
       };
 
       displayManager = {
-        sddm.enable = true;
-        sddm.wayland.enable = true;
+        plasma-login-manager = {
+          enable = true;
+        };
+        # sddm = {
+        #   enable = true;
+        #   wayland.enable = true;
+        # };
         defaultSession = "plasma";
       };
 
