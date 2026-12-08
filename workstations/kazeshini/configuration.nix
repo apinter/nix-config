@@ -8,6 +8,7 @@
       ../../modules/system/garbagecollect.nix
       ../../modules/system/autoupgrade.nix
       # ../../modules/DE/hyprland.nix
+      # ../../modules/system/gdm.nix
       ../../modules/DE/plasma6.nix
       ../../modules/system/fonts.nix
       ../../modules/hardware/fwupd.nix
@@ -35,7 +36,6 @@
       ../../modules/system/avahi.nix
       ../../modules/system/libvirt.nix
       ../../modules/system/cockpit.nix
-      ../../modules/system/gdm.nix
       ../../modules/system/binary_cache_client.nix
       ./hardware-configuration.nix
       # ../../modules/test/flatpak_lock.nix
