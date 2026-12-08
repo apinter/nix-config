@@ -1,6 +1,7 @@
 keys:
   - &server_bryxina age1laj5ys9pevm6q64x9507pgvrd3zc86rn9f34k3c7yz880cczh50sj82h86
   - &admin_apinter age1hlcelfm83phl9dmd5my3g3uulvv05hvnc930hk78mgd2qe9v7saszluhl8
+  - &server_busybee age1mz2a65vgh50wgl93nqywgpreh90wun0dth24n7my9rjgw8kaf9hsmhk0au
 
 creation_rules:
   - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
@@ -8,3 +9,10 @@ creation_rules:
       - age:
           - *server_bryxina
           - *admin_apinter
+  - path_regex: secrets/pods/[^/]+\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+          - *server_bryxina
+          - *admin_apinter
+          - *server_busybee
+          - *server_busybee

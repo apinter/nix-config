@@ -762,4 +762,46 @@ systemd.user.services.immich = {
     };
     wantedBy = [ "default.target" ];
 };
+
+systemd.user.services.ntfy = {
+    enable = true;
+    description = "ntfy-pod";
+    after = [ "network-online.target" "basic.target" "sops-install-secrets.service" ];
+    environment = {
+        HOME = "/home/apinter";
+        LANG = "en_US.UTF-8";
+        USER = "apinter";
+        DOCKER_CONFIG = "/home/apinter/.docker";
+    };
+    path = [ 
+        "/run/wrappers"
+        pkgs.podman
+        pkgs.bash
+        pkgs.conmon
+        pkgs.crun
+        pkgs.slirp4netns
+        pkgs.su
+        pkgs.shadow
+        pkgs.fuse-overlayfs
+        pkgs.iptables
+        config.virtualisation.podman.package
+    ];
+    unitConfig = {
+      ConditionPathExists = "/run/secrets/ntfy.yaml";
+    };
+    serviceConfig = {
+        Type = "simple";
+        TimeoutStartSec = 900;
+        ExecStartPre = lib.mkBefore [
+        "-${pkgs.podman}/bin/podman pull --authfile=/home/apinter/.secret/auth.json binwiederhier/ntfy:latest"
+        "-${pkgs.podman}/bin/podman pod rm ntfy-pod"
+        ];
+        ExecStart = "${pkgs.podman}/bin/podman kube play --authfile=/home/apinter/.secret/auth.json /run/secrets/ntfy.yaml";
+        ExecStop = "${pkgs.podman}/bin/podman kube down /run/secrets/ntfy.yaml";
+        Restart = "always";
+        RestartSec=5;
+        RemainAfterExit = true;
+    };
+    wantedBy = [ "default.target" ];
+};
 }

@@ -26,6 +26,7 @@
       ./autoupgrade.nix
       ./containers.nix
       ./systemd.nix
+      ./secrets.nix
       ./binary-cache.nix
     ];
 
