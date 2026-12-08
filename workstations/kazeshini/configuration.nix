@@ -7,9 +7,9 @@
       ../../modules/hardware/accel.nix
       ../../modules/system/garbagecollect.nix
       ../../modules/system/autoupgrade.nix
-      # ../../modules/DE/hyprland.nix
-      # ../../modules/system/gdm.nix
-      ../../modules/DE/plasma6.nix
+      ../../modules/DE/hyprland.nix
+      ../../modules/system/gdm.nix
+      # ../../modules/DE/plasma6.nix
       ../../modules/system/fonts.nix
       ../../modules/hardware/fwupd.nix
       ../../modules/networking/ssh.nix
