@@ -786,15 +786,13 @@ systemd.user.services.ntfy = {
         pkgs.iptables
         config.virtualisation.podman.package
     ];
-    unitConfig = {
-      ConditionPathExists = "/run/secrets/ntfy.yaml";
-    };
+    unitConfig = {};
     serviceConfig = {
         Type = "simple";
         TimeoutStartSec = 900;
         ExecStartPre = lib.mkBefore [
         "-${pkgs.podman}/bin/podman pull --authfile=/home/apinter/.secret/auth.json binwiederhier/ntfy:latest"
-        "-${pkgs.podman}/bin/podman pod rm ntfy-pod"
+        "-${pkgs.podman}/bin/podman pod rm ntfy"
         ];
         ExecStart = "${pkgs.podman}/bin/podman kube play --authfile=/home/apinter/.secret/auth.json /run/secrets/ntfy.yaml";
         ExecStop = "${pkgs.podman}/bin/podman kube down /run/secrets/ntfy.yaml";
