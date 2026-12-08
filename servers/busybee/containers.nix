@@ -801,5 +801,8 @@ systemd.user.services.ntfy = {
         RemainAfterExit = true;
     };
     wantedBy = [ "default.target" ];
+      restartTriggers = [
+    config.sops.secrets."ntfy.yaml".sopsFile
+    ];
 };
 }
