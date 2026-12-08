@@ -9,10 +9,8 @@ creation_rules:
       - age:
           - *server_bryxina
           - *admin_apinter
-  - path_regex: secrets/pods/[^/]+\.(yaml|json|env|ini)$
+  - path_regex: secrets/pods/.*
     key_groups:
       - age:
-          - *server_bryxina
           - *admin_apinter
-          - *server_busybee
           - *server_busybee

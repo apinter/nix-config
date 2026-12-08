@@ -6,7 +6,7 @@
   };
 
   sops.secrets."ntfy.yaml" = {
-    sopsFile = ../../secrets/pods/ntfy.yaml;
+    sopsFile = ../../secrets/pods/ntfy.yaml.enc;
     format = "binary";
     owner = "apinter";
     mode = "0400";
