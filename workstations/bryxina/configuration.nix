@@ -10,8 +10,9 @@
       ../../modules/system/garbagecollect.nix
       ../../modules/system/autoupgrade.nix
       ../../modules/system/fonts.nix
-      ../../modules/system/greetd.nix
-      ../../modules/DE/hyprland.nix
+      # ../../modules/system/greetd.nix
+      # ../../modules/DE/hyprland.nix
+      ../../modules/DE/gnome.nix
       ../../modules/hardware/fwupd.nix
       #../../modules/system/journald.nix
       ../../modules/networking/ssh.nix
