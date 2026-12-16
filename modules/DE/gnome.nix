@@ -17,6 +17,7 @@
   security.pam.services.login.enableGnomeKeyring = true;
 
   environment.systemPackages = with pkgs; [
+    just
     adwaita-icon-theme
     adwaita-icon-theme-legacy
     gnomeExtensions.appindicator
