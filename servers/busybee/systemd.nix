@@ -58,4 +58,27 @@ systemd.timers.harborw = {
     };
     wantedBy = [ "timers.target" ];
 };
+
+systemd.services.handy-cache-build = {
+  enable = true;
+  description = "Build Handy package for the Nix cache";
+
+  serviceConfig = {
+    Type = "oneshot";
+    StateDirectory = "handy-cache";
+    ExecStart = "${pkgs.nix}/bin/nix build -L --option tarball-ttl 0 --no-update-lock-file --out-link /var/lib/handy-cache/result github:apinter/nix-config/main#nixosConfigurations.kazeshini.config.programs.handy.package";
+  };
+};
+
+systemd.timers.handy-cache-build = {
+  enable = true;
+  description = "Build Handy package daily for the Nix cache";
+
+  timerConfig = {
+    OnCalendar = "*-*-* 19:00:00 UTC";
+    Persistent = true;
+  };
+
+  wantedBy = [ "timers.target" ];
+};
 }
