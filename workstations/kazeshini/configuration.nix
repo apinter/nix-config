@@ -7,8 +7,8 @@
       ../../modules/hardware/accel.nix
       ../../modules/system/garbagecollect.nix
       ../../modules/system/autoupgrade.nix
-      # ../../modules/DE/hyprland.nix
-      ../../modules/DE/gnome.nix
+      ../../modules/DE/hyprland.nix
+      # ../../modules/DE/gnome.nix
       ../../modules/system/gdm.nix
       ../../modules/system/fonts.nix
       ../../modules/hardware/fwupd.nix
