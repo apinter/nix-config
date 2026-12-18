@@ -63,7 +63,7 @@
       options = [ "x-systemd.automount" "noauto" ];
   };
 
-  programs.handy.enable = true;
+  programs.handy.enable = false;
 
   services = {
     udev.packages = [ 
