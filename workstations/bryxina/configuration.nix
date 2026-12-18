@@ -6,7 +6,7 @@
       ../../modules/systemd-user/flatpak-auto-update.nix
       ../../modules/system/gitea-runner.nix
       ../../modules/monitoring/node-exporter.nix
-      ../../modules/hardware/accel.nix
+      ../../modules/hardware/amd_video.nix
       ../../modules/system/garbagecollect.nix
       ../../modules/system/autoupgrade.nix
       ../../modules/system/fonts.nix

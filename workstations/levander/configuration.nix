@@ -5,7 +5,7 @@
     [
       ../../modules/monitoring/node-exporter.nix
       ../../modules/systemd-user/flatpak-auto-update.nix
-      ../../modules/hardware/accel.nix
+      ../../modules/hardware/amd_video.nix
       ../../modules/system/garbagecollect.nix
       ../../modules/system/autoupgrade.nix
       ../../modules/system/fonts.nix
