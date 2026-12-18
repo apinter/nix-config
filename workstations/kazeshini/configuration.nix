@@ -7,9 +7,9 @@
       ../../modules/hardware/amd_video.nix
       ../../modules/system/garbagecollect.nix
       ../../modules/system/autoupgrade.nix
-      ../../modules/DE/hyprland.nix
-      # ../../modules/DE/gnome.nix
-      ../../modules/system/gdm.nix
+      # ../../modules/system/gdm.nix
+      # ../../modules/DE/hyprland.nix
+      ../../modules/DE/gnome.nix
       ../../modules/system/fonts.nix
       ../../modules/hardware/fwupd.nix
       ../../modules/networking/ssh.nix
@@ -39,7 +39,7 @@
       ../../modules/system/binary_cache_client.nix
       ./hardware-configuration.nix
       # ../../modules/test/flatpak_lock.nix
-      ../../modules/system/steam.nix
+      # ../../modules/system/steam.nix
     ];
 
   networking.hostName = "kazeshini";
