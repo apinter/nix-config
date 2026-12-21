@@ -38,8 +38,8 @@
       ../../modules/system/cockpit.nix
       ../../modules/system/binary_cache_client.nix
       ./hardware-configuration.nix
+      ../../modules/system/steam.nix
       # ../../modules/test/flatpak_lock.nix
-      # ../../modules/system/steam.nix
     ];
 
   networking.hostName = "kazeshini";
